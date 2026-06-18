@@ -13,11 +13,8 @@
 
   <title>心绪 · 情绪卡片</title>
 
-  <!-- Noto Sans SC (子集化，减小体积) -->
-  <link rel="preload" href="assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
-
-  <!-- html2canvas CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <!-- html2canvas CDN (使用国内可用的镜像) -->
+  <script src="https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
 
   <!-- 样式 -->
   <link rel="stylesheet" href="assets/css/style.css">
@@ -27,6 +24,20 @@
   <script src="assets/js/card.js" defer></script>
   <script src="assets/js/share.js" defer></script>
   <script src="assets/js/app.js" defer></script>
+
+  <!-- html2canvas 加载检测 -->
+  <script>
+    window.addEventListener('load', function() {
+      if (typeof html2canvas === 'undefined') {
+        console.error('html2canvas failed to load');
+        var toast = document.getElementById('errorToast');
+        if (toast) {
+          toast.textContent = '加载失败，请刷新重试';
+          toast.classList.remove('hidden');
+        }
+      }
+    });
+  </script>
 </head>
 <body>
   <!-- ======== View 1: 情绪选择 ======== -->

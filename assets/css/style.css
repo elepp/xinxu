@@ -406,46 +406,85 @@ h1, h2, h3 {
   justify-content: center;
   padding: 80px;
   position: relative;
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
   color: #ffffff;
   overflow: hidden;
 }
 
-.xinxu-card-emojii {
-  font-size: 120px;
+/* 装饰层：超大半透明 emoji 作为背景纹理 */
+.xinxu-card-deco {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  font-size: 400px;
   line-height: 1;
-  margin-bottom: 24px;
+  opacity: 0.12;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+/* 内容层 */
+.xinxu-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.xinxu-card-emoji {
+  font-size: 100px;
+  line-height: 1;
+  margin-bottom: 8px;
 }
 
 .xinxu-card-emotion {
-  font-size: 96px;
+  font-size: 88px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  margin-bottom: 32px;
+  letter-spacing: 0.06em;
+}
+
+.xinxu-card-divider {
+  width: 60px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  margin: 12px 0;
 }
 
 .xinxu-card-copy {
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 400;
-  opacity: 0.9;
   text-align: center;
-  max-width: 80%;
-  line-height: 1.4;
+  max-width: 75%;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
 }
 
+/* 底部信息 */
 .xinxu-card-footer {
   position: absolute;
-  bottom: 40px;
+  bottom: 48px;
   left: 0;
   right: 0;
   display: flex;
   justify-content: space-between;
-  padding: 0 60px;
-  font-size: 28px;
-  color: rgba(255, 255, 255, 0.6);
+  align-items: center;
+  padding: 0 64px;
+  z-index: 1;
+}
+
+.xinxu-card-date {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.04em;
 }
 
 .xinxu-card-watermark {
-  font-size: 28px;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.02em;
 }
